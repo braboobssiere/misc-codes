@@ -83,6 +83,11 @@ th.sortable{cursor:pointer;user-select:none}
 th.sortable:hover{filter:brightness(.97)}
 th.sortable.active{box-shadow:inset 0 -2px 0 currentColor}
 th .arrow{display:inline-block;margin-left:4px;font-size:.7em;opacity:.75}
+th .th-btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;white-space:nowrap}
+th.sortable:not(.active) .arrow{opacity:0;transition:opacity .12s}
+th.sortable:not(.active):hover .arrow,
+th.sortable:not(.active):focus-within .arrow{opacity:.5}
+@media (hover:none){th.sortable:not(.active):hover .arrow{opacity:0}}
 th.group-end,td.group-end{border-right:2px solid var(--group-line)}
 
 tbody td{padding:7px 8px;border-bottom:1px solid var(--border-2);border-right:1px solid var(--col-line);text-align:center;
@@ -295,20 +300,27 @@ body:has(dialog[open]){overflow:hidden}
     const rows = st.fish ? bait.rows.filter(r => r.cid === st.fish) : bait.rows.slice();
     const sg = s.dir === 'asc' ? 1 : -1, c = s.col;
     const byId = (a, b) => cmp(a.cid, b.cid);
-    rows.sort(c === -1 ? (a, b) => sg * byId(a, b)
-      : c === -2 ? (a, b) => sg * (owned.has(a.cid) - owned.has(b.cid)) || byId(a, b)
-      : (a, b) => sg * ((a.pct[c] ?? -Infinity) - (b.pct[c] ?? -Infinity)));
+    const cmpPct = (a, b) => {
+      const va = a.pct[c] ?? -Infinity, vb = b.pct[c] ?? -Infinity;
+      return va === vb ? 0 : sg * (va - vb);
+    };
+    const compare = c === -1 ? (a, b) => sg * byId(a, b)
+      : c === -2 ? (a, b) => sg * ((owned.has(a.cid) - owned.has(b.cid)) || byId(a, b))
+      : cmpPct;
+    rows.sort(compare);
     return rows;
   }
 
   function tableHtml(spots, bait, rows, s) {
-    const th = (col, label, cls, attrs = '') => {
+    const th = (col, label, cls, attrs = '', ariaLabel = '') => {
       const on = s.col === col;
-      return `<th class="sortable ${cls}${on ? ' active' : ''}" data-col="${col}" role="button" tabindex="0" ` +
-        `aria-sort="${on ? (s.dir === 'asc' ? 'ascending' : 'descending') : 'none'}"${attrs}>` +
-        `${label}<span class="arrow" aria-hidden="true">${on ? (s.dir === 'asc' ? '▲' : '▼') : '⇅'}</span></th>`;
+      const sort = on ? (s.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+      const aria = ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : '';
+      return `<th class="sortable ${cls}${on ? ' active' : ''}" data-col="${col}" aria-sort="${sort}"${attrs}>` +
+        `<button type="button" class="th-btn"${aria}>${label}` +
+        `<span class="arrow" aria-hidden="true">${on ? (s.dir === 'asc' ? '▲' : '▼') : '⇅'}</span></button></th>`;
     };
-    let top = th(-2, '✓', 'own-head', ' rowspan="2" aria-label="Owned" title="Owned"') +
+    let top = th(-2, '✓', 'own-head', ' rowspan="2" title="Owned"', 'Owned') +
       th(-1, 'Fish', 'fish-head', ' rowspan="2"'), bot = '';
     spots.forEach((id, i) => {
       top += `<th colspan="2" class="spot-group group-end">${esc(spotLabel(id))}</th>`;
@@ -350,7 +362,10 @@ body:has(dialog[open]){overflow:hidden}
   /* ---------- state ---------- */
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ spot: st.spot, bait: st.bait, fish: st.fish })); } catch {} };
   const restore = () => {
-    try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch {}
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch { return; }
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
+    for (const k of ['spot', 'bait', 'fish']) if (typeof saved[k] === 'string') st[k] = saved[k];
   };
 
   function setSpot(main) {
@@ -421,7 +436,7 @@ body:has(dialog[open]){overflow:hidden}
     const s = { col, dir: cur.col === col && cur.dir === 'asc' ? 'desc' : 'asc' };
     sorts.set(st.spot + '|' + bait.id, s);
     sec.querySelector('.table-wrap').innerHTML = tableHtml(m.spots, bait, sortedRows(bait, s), s);
-    sec.querySelector(`th[data-col="${col}"]`)?.focus({ preventScroll: true });
+    sec.querySelector(`th[data-col="${col}"] .th-btn`)?.focus({ preventScroll: true });
   });
 
   // Ticking a fish updates every checkbox for that fish, across all bait tables.
@@ -434,24 +449,29 @@ body:has(dialog[open]){overflow:hidden}
     for (const o of output.querySelectorAll('input.own')) if (o.dataset.fish === id) o.checked = cb.checked;
   });
 
-  output.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const th = e.target.closest('th[data-col]');
-    if (th) { e.preventDefault(); th.click(); }
-  });
-
   /* map overlay: image loads on first open; the link's href stays as a no-JS / ctrl-click fallback */
   const mapLink = document.querySelector('.map-link'), mapDlg = $('mapDialog');
   const mapBox = mapDlg.querySelector('.map-scroll'), mapImg = mapDlg.querySelector('img');
+  const mapErr = document.createElement('p');
+  mapErr.className = 'empty';
+  mapErr.hidden = true;
+  mapErr.innerHTML = 'Could not load the map image. <button class="retry" type="button">Retry</button>';
+  mapBox.appendChild(mapErr);
+
+  const showMapError = on => { mapErr.hidden = !on; mapImg.style.display = on ? 'none' : ''; };
+  const loadMap = () => { showMapError(false); mapImg.removeAttribute('src'); mapImg.src = mapLink.getAttribute('href'); };
+
   mapLink.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    if (!mapImg.getAttribute('src')) mapImg.src = mapLink.getAttribute('href');
+    if (!mapImg.getAttribute('src')) loadMap();
     mapBox.classList.remove('full');
     mapDlg.showModal();
   });
   mapImg.addEventListener('click', () => mapBox.classList.toggle('full'));
-  mapImg.addEventListener('error', () => { mapBox.innerHTML = '<p class="empty">Could not load the map image.</p>'; });
+  mapImg.addEventListener('load', () => showMapError(false));
+  mapImg.addEventListener('error', () => showMapError(true));
+  mapErr.addEventListener('click', e => { if (e.target.closest('.retry')) loadMap(); });
   mapDlg.addEventListener('click', e => { if (e.target === mapDlg || e.target.closest('[data-close]')) mapDlg.close(); });
 
   boot();

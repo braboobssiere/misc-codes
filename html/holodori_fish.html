@@ -229,8 +229,8 @@ body:has(dialog[open]){overflow:hidden}
     const s = String(cid), p = 'park_fishing_', i = s.indexOf(p);
     return i >= 0 ? s.slice(i + p.length) : s;
   };
-  const silSrc   = cid => IMG_DIR + 'img_fishing_fish_silhouette_' + fishSuffix(cid) + '.png';
-  const thumbSrc = cid => IMG_DIR + 'img_fishing_fish_thumb_' + fishSuffix(cid) + '.png';
+  const silSrc   = cid => IMG_DIR + 'img_fishing_fish_silhouette-' + fishSuffix(cid) + '.png';
+  const thumbSrc = cid => IMG_DIR + 'img_fishing_fish_thumb-' + fishSuffix(cid) + '.png';
 
   /* warm the HTTP cache for every fish variant once. images total <1MB, so this
      is cheap; it guarantees the .owned class toggle never waits on a network fetch. */

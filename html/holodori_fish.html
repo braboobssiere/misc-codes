@@ -105,6 +105,18 @@ input.own{width:18px;height:18px;margin:0;vertical-align:middle;accent-color:var
 .fish-name{z-index:2;font-weight:600;white-space:nowrap;min-width:130px}
 .fish-head{z-index:3;padding-left:12px;background:var(--head-2)!important}
 
+/* fish thumbnail slot — both variants stacked, toggled by .owned class.
+   images are preloaded, so the swap is pure opacity — no fetch, no flash. */
+.fish-ico{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.4em;vertical-align:middle;border-radius:.28em;overflow:hidden;background:var(--head-2)}
+.fish-ico .fish-img{grid-area:1/1;width:100%;height:100%;object-fit:contain;display:block;transition:opacity .12s ease}
+.fish-ico .fish-sil{opacity:1}
+.fish-ico .fish-thumb{opacity:0}
+.fish-ico.owned .fish-sil{opacity:0}
+.fish-ico.owned .fish-thumb{opacity:1}
+/* fallback: owned but thumb 404 → keep silhouette visible instead of blank */
+.fish-ico.owned .fish-thumb.failed ~ .fish-sil{opacity:1}
+.fish-ico .fish-img.failed{visibility:hidden}
+
 /* bar width comes from --v, set per cell */
 .pct{width:76px;min-width:76px;font-size:.84rem;
   background-image:linear-gradient(to right,var(--bar) var(--v,0%),transparent var(--v,0%))}
@@ -210,6 +222,31 @@ body:has(dialog[open]){overflow:hidden}
     return list.map(e => (e && e.data) ? e.data : e);
   };
   const coreId = id => { const s = String(id), i = s.indexOf('park_fishing_'); return i >= 0 ? s.slice(i) : s; };
+
+  /* thumbnail paths — derive the "*" part from any park_fishing_* id */
+  const IMG_DIR = 'image/holodori/img_fishing_fish/';
+  const fishSuffix = cid => {
+    const s = String(cid), p = 'park_fishing_', i = s.indexOf(p);
+    return i >= 0 ? s.slice(i + p.length) : s;
+  };
+  const silSrc   = cid => IMG_DIR + 'img_fishing_fish_silhouette_' + fishSuffix(cid) + '.png';
+  const thumbSrc = cid => IMG_DIR + 'img_fishing_fish_thumb_' + fishSuffix(cid) + '.png';
+
+  /* warm the HTTP cache for every fish variant once. images total <1MB, so this
+     is cheap; it guarantees the .owned class toggle never waits on a network fetch. */
+  function preloadImages() {
+    if (navigator.connection && navigator.connection.saveData) return;
+    const urls = new Set();
+    for (const spot of model.values()) {
+      for (const b of spot.baits) {
+        for (const r of b.rows) {
+          urls.add(thumbSrc(r.cid));
+          urls.add(silSrc(r.cid));
+        }
+      }
+    }
+    for (const u of urls) { const img = new Image(); img.decoding = 'async'; img.src = u; }
+  }
 
   function buildNameMap(json) {
     const map = new Map();
@@ -329,9 +366,13 @@ body:has(dialog[open]){overflow:hidden}
     const n = spots.length * 2;
     let body = '';
     for (const r of rows) {
+      const isOwned = owned.has(r.cid);
       body += `<tr><td class="own-cell"><input type="checkbox" class="own" data-fish="${esc(r.cid)}" ` +
-        `aria-label="Owned: ${esc(r.name)}"${owned.has(r.cid) ? ' checked' : ''}></td>` +
-        `<td class="fish-name">${esc(r.name)}</td>`;
+        `aria-label="Owned: ${esc(r.name)}"${isOwned ? ' checked' : ''}></td>` +
+        `<td class="fish-name"><span class="fish-ico${isOwned ? ' owned' : ''}" data-fish="${esc(r.cid)}">` +
+        `<img class="fish-img fish-thumb" src="${esc(thumbSrc(r.cid))}" alt="" loading="lazy" decoding="async">` +
+        `<img class="fish-img fish-sil"   src="${esc(silSrc(r.cid))}"   alt="" loading="lazy" decoding="async">` +
+        `</span>${esc(r.name)}</td>`;
       for (let i = 0; i < n; i++) {
         const v = r.pct[i], night = i & 1;
         const cls = 'pct ' + (night ? 'night group-end' : 'noon');
@@ -403,6 +444,7 @@ body:has(dialog[open]){overflow:hidden}
       const [lot, fishLang, baitLang] = await Promise.all(FILES.map(fetchJSON));
       const fn = buildNameMap(fishLang), bn = buildNameMap(baitLang);
       model = buildModel(lot, id => fn.get(coreId(id)) || String(id), id => bn.get(coreId(id)) || String(id));
+      preloadImages();
       sorts.clear();
       loadOwned();
       const mains = [...model.keys()].sort();
@@ -439,7 +481,9 @@ body:has(dialog[open]){overflow:hidden}
     sec.querySelector(`th[data-col="${col}"] .th-btn`)?.focus({ preventScroll: true });
   });
 
-  // Ticking a fish updates every checkbox for that fish, across all bait tables.
+  // Ticking a fish syncs every checkbox for that fish and flips every matching
+  // .fish-ico to .owned — both images are already preloaded, so this is a pure
+  // opacity swap: no network, no flash, no src mutation.
   output.addEventListener('change', e => {
     const cb = e.target.closest('input.own');
     if (!cb) return;
@@ -447,7 +491,18 @@ body:has(dialog[open]){overflow:hidden}
     if (cb.checked) owned.add(id); else owned.delete(id);
     saveOwned();
     for (const o of output.querySelectorAll('input.own')) if (o.dataset.fish === id) o.checked = cb.checked;
+    for (const ico of output.querySelectorAll('.fish-ico')) {
+      if (ico.dataset.fish === id) ico.classList.toggle('owned', cb.checked);
+    }
   });
+
+  // Missing thumbnails / silhouettes (junk ids, name mismatches) are tagged so
+  // CSS can hide them; owned+missing-thumb falls back to the silhouette.
+  // Capture phase because image error events don't bubble.
+  output.addEventListener('error', e => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.classList.contains('fish-img')) img.classList.add('failed');
+  }, true);
 
   /* map overlay: image loads on first open; the link's href stays as a no-JS / ctrl-click fallback */
   const mapLink = document.querySelector('.map-link'), mapDlg = $('mapDialog');

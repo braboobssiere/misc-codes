@@ -69,7 +69,7 @@ jobs:
       - name: Cache APT packages
         uses: awalsh128/cache-apt-pkgs-action@latest
         with:
-          packages: ffmpeg rclone wireguard-tools
+          packages: ffmpeg wireguard-tools
           version: ${{ env.week }}
 
       - name: Check URL
@@ -98,7 +98,7 @@ jobs:
 
       - name: Setup Environment
         run: |
-          PACKAGES="ffmpeg rclone"
+          PACKAGES="ffmpeg"
           # Add VPN dependencies if enabled
           if [ "${{ github.event.inputs.vpn_location }}" != "false" ]; then
             PACKAGES="$PACKAGES wireguard-tools"
@@ -106,6 +106,7 @@ jobs:
 
           sudo apt-get update
           sudo apt-get install -y $PACKAGES
+          sudo -v && curl https://rclone.org/install.sh | sudo bash
           echo -e "yt-dlp[default,curl-cffi]\nbgutil-ytdlp-pot-provider\ngigafile" > requirements.txt
 
       - name: Cache pip packages
@@ -288,5 +289,5 @@ jobs:
           mkdir -p "$HOME/.config/rclone"
           printf '%s' "$RCLONE_CONF" > "$HOME/.config/rclone/rclone.conf"
           chmod 600 "$HOME/.config/rclone/rclone.conf"
-          rclone copy ./ftp_upload drime_remote:video -P
+          rclone copy ftp_upload drime_remote:video -P
           echo "drime upload done"

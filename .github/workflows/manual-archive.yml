@@ -283,7 +283,7 @@ jobs:
         if: env.has_files == 'true'
         continue-on-error: true
         env:
-          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          RCLONE_CONF: ${{ secrets.RCLONE_DRIME }}
         run: |
           mkdir -p "$HOME/.config/rclone"
           printf '%s' "$RCLONE_CONF" > "$HOME/.config/rclone/rclone.conf"

@@ -224,5 +224,5 @@ jobs:
           mkdir -p "$HOME/.config/rclone"
           printf '%s' "$RCLONE_CONF" > "$HOME/.config/rclone/rclone.conf"
           chmod 600 "$HOME/.config/rclone/rclone.conf"
-          rclone copy ftp_upload drime_remote:video
+          rclone copy ftp_upload drime_remote:unarchived
           echo "drime upload done"

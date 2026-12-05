@@ -103,6 +103,8 @@ input.own{width:18px;height:18px;margin:0;vertical-align:middle;accent-color:var
 .fish-name,.fish-head{position:sticky;left:var(--own);text-align:left;border-right:2px solid var(--group-line)!important}
 .fish-name{z-index:2;font-weight:600;white-space:nowrap;min-width:130px}
 .fish-head{z-index:3;padding-left:12px;background:var(--head-2)!important}
+.fish-label{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;vertical-align:middle}
 
 .fish-ico{display:inline-grid;place-items:center;width:1.5em;height:1.5em;min-width:36px;min-height:36px;margin-right:.4em;vertical-align:middle;border-radius:.28em;overflow:hidden;background:var(--head-2)}
 .fish-ico .fish-img{grid-area:1/1;width:100%;height:100%;object-fit:contain;display:block;transition:opacity .12s ease}
@@ -125,7 +127,8 @@ input.own{width:18px;height:18px;margin:0;vertical-align:middle;accent-color:var
   main{padding:12px}
   .bait-head{padding:10px 12px}
   thead th{font-size:.72rem;padding:5px 6px;height:30px}
-  .fish-name{min-width:108px;font-size:.86rem}
+  .fish-name{min-width:108px;max-width:35vw;overflow:hidden;font-size:.86rem}
+  .fish-label{max-width:calc(35vw - 56px)}
   .pct{width:68px;min-width:68px;font-size:.8rem}
   tbody td{padding:6px}
 }
@@ -358,7 +361,7 @@ body:has(dialog[open]){overflow:hidden}
         `<td class="fish-name"><span class="fish-ico${isOwned ? ' owned' : ''}" data-fish="${esc(r.cid)}">` +
         `<img class="fish-img fish-thumb" src="${esc(thumbSrc(r.cid))}" alt="" loading="lazy" decoding="async">` +
         `<img class="fish-img fish-sil"   src="${esc(silSrc(r.cid))}"   alt="" loading="lazy" decoding="async">` +
-        `</span>${esc(r.name)}</td>`;
+        `</span><span class="fish-label" title="${esc(r.name)}">${esc(r.name)}</span></td>`;
       for (let i = 0; i < n; i++) {
         const v = r.pct[i], night = i & 1;
         const cls = 'pct ' + (night ? 'night group-end' : 'noon');

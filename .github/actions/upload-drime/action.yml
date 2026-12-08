@@ -1,0 +1,51 @@
+name: 'Upload to Drime'
+description: 'upload to Drime with rclone'
+
+# ─────────────────────────────────────────────────────────────────────────────
+# USAGE — from any job step:
+#   - uses: actions/checkout@v7
+#   - uses: ./.github/actions/upload-drime
+#     with:
+#       path: ./input                          # file or folder (default: input)
+#       remote: drime_remote:rclone            # optional subdir: drime_remote:foo
+#       rclone-conf: ${{ secrets.RCLONE_DRIME }}
+# ─────────────────────────────────────────────────────────────────────────────
+
+inputs:
+  path:
+    description: 'file or folder to upload (relative to repo root)'
+    required: false
+    default: './input'
+  remote:
+    description: 'rclone destination (drime_remote:subdir)'
+    required: false
+    default: 'drime_remote:rclone'
+  rclone-conf:
+    description: 'rclone.conf - pass secrets.RCLONE_DRIME'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install rclone
+      shell: bash
+      run: sudo -v && curl https://rclone.org/install.sh | sudo bash
+
+    - name: Configure rclone and upload
+      shell: bash
+      env:
+        RCLONE_CONF: ${{ inputs.rclone-conf }}
+        UPLOAD_PATH: ${{ inputs.path }}
+        REMOTE: ${{ inputs.remote }}
+      run: |
+        mkdir -p "$HOME/.config/rclone"
+        printf '%s' "$RCLONE_CONF" > "$HOME/.config/rclone/rclone.conf"
+        chmod 600 "$HOME/.config/rclone/rclone.conf"
+
+        if [ ! -e "$UPLOAD_PATH" ]; then
+          echo "::error::Path '$UPLOAD_PATH' does not exist"
+          exit 1
+        fi
+
+        rclone copy "$UPLOAD_PATH" "$REMOTE" -P
+        echo "drime upload done"

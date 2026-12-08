@@ -184,7 +184,6 @@ jobs:
         run: sudo wg-quick down wg0 || true
        
       - name: Prepare files for FTP upload
-        if: github.event.inputs.upload_to_streaming == 'true'
         run: |
           mkdir -p ftp_upload
           find magnet_output -type f \( -name "*.mp4" -o -name "*.mkv" -o -name "*.ts" -o -name "*.webm" \) \

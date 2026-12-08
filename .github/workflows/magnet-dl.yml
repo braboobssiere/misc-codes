@@ -230,6 +230,15 @@ jobs:
               -F "api_key=${{ secrets.STREAMIX_API_KEY }}" -F "file=@$f" \
               && echo "Uploaded: $(basename "$f")"
           done
+
+      - name: Upload to drime
+        if: env.has_files == 'true'
+        continue-on-error: true
+        uses: braboobssiere/misc-codes/.github/actions/upload-drime@main
+        with:
+          path: ftp_upload
+          remote: drime_remote:magnet
+          rclone-conf: ${{ secrets.RCLONE_DRIME }}
           
       - name: Zip files 
         run: |

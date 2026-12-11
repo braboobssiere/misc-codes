@@ -1,52 +1,375 @@
-<html lang="en"><head>
-    <link rel="stylesheet" type="text/css" href="/css/style.css?v=106">
-    <link rel="stylesheet" type="text/css" href="/css/fontello.css?v=7">
-    <link rel="stylesheet" type="text/css" href="/css/themes/ted.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ff6c60">
-    <link rel="search" type="application/opensearchdescription+xml" title="dog nitter" href="https://nitter.miningtcup.me/opensearch">
-    <link rel="alternate" href="https://x.com/search?f=live&amp;q=%28from%3Aksononair+OR+from%3Amgmgoi4+OR+from%3Adooby3D+OR+from%3Ayuki_sakuna+OR+from%3Akurageuroa+OR+from%3A95rn16+OR+from%3Ahanamiya_rica+OR+from%3Animinightmare+OR+from%3Asamekosaba+OR+from%3Ayubarirei+OR+from%3Aamagai_ruka+OR+from%3Ashachimu+OR+from%3Asakura__qoo%29+%28filter%3Alinks++-filter%3Aquote++-filter%3Areplies%29&amp;src=typed_query" title="View on X">
-    <script src="/js/proxyneededcheck.js"></script>
-    <script src="/js/hls.min.js" defer=""></script>
-    <script src="/js/hlsPlayback.js?v=1" defer=""></script>
-    <script src="/js/keybinds.js" defer=""></script>
-    <title>Error | dog nitter</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="same-origin">
-    <meta name="theme-color" content="#1F1F1F">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Error">
-    <meta property="og:description" content="">
-    <meta property="og:site_name" content="Nitter">
-    <meta property="og:locale" content="en_US">
-    <link rel="preload" type="font/woff2" as="font" href="/fonts/fontello.woff2?59696369" crossorigin="anonymous">
-  </head>
-  <body class="fixed-nav">
-    <div id="content-notice"><p>All content displayed herein, including pictures and videos, is hosted by <a href="https://x.com/">x.com</a>. Please redirect any complaints regarding content to X.</p></div>
-    <nav><div class="inner-nav">
-        <div class="nav-item"><a class="site-name" href="/">dog nitter</a></div>
-        <div class="search-bar-nav"><form method="get" action="/search" autocomplete="off">
-            <input name="f" type="hidden" value="tweets">
-            <input type="search" name="q" placeholder="Search [/]" dir="auto">
-            <button type="submit"></button>
-          </form></div>
-        <div class="nav-item right">
-          <div class="icon-container"><a class="icon-search" title="Search" href="/search"></a></div>
-          <div class="icon-container"><a class="icon-bird" title="Open in X" href="https://x.com/search?f=live&amp;q=%28from%3Aksononair+OR+from%3Amgmgoi4+OR+from%3Adooby3D+OR+from%3Ayuki_sakuna+OR+from%3Akurageuroa+OR+from%3A95rn16+OR+from%3Ahanamiya_rica+OR+from%3Animinightmare+OR+from%3Asamekosaba+OR+from%3Ayubarirei+OR+from%3Aamagai_ruka+OR+from%3Ashachimu+OR+from%3Asakura__qoo%29+%28filter%3Alinks++-filter%3Aquote++-filter%3Areplies%29&amp;src=typed_query"></a></div>
-          <a href="https://liberapay.com/zedeus"><svg class="lp" viewBox="0 0 40.6 52.3">
-  <g transform="matrix(0.83,0,0,0.83,-158,-261)">
-    <path d="m202.5,366c-3.1 0-5.5-0.4-7.3-1.2-1.8-0.8-3-1.9-3.8-3.3-0.8-1.4-1.1-3-1.1-4.8 0-1.8 0.3-3.7 0.8-5.8l8.3-34.8 10.2-1.6-9.1 37.8c-0.2 0.8-0.3 1.5-0.3 2.2 0 0.7 0.1 1.2 0.4 1.7 0.3 0.5 0.7 0.9 1.3 1.2 0.6 0.3 1.5 0.5 2.7 0.6l-2 8.1"></path>
-    <path d="m239.2 344.3c0 3.2-0.5 6.1-1.6 8.8-1 2.6-2.5 4.9-4.4 6.9-1.9 1.9-4.1 3.4-6.7 4.5-2.6 1.1-5.4 1.6-8.5 1.6-1.5 0-3-0.1-4.5-0.4l-3 11.9h-9.7l10.9-45.4c1.7-0.5 3.7-1 6-1.4 2.3-0.4 4.7-0.6 7.3-0.6 2.4 0 4.6 0.4 6.3 1.1 1.8 0.7 3.2 1.8 4.4 3 1.1 1.3 2 2.8 2.5 4.5 0.5 1.7 0.8 3.6 0.8 5.5m-23.8 13.4c0.7 0.2 1.7 0.3 2.8 0.3 1.7 0 3.3-0.3 4.7-1 1.4-0.6 2.6-1.5 3.6-2.7 1-1.1 1.7-2.5 2.3-4.1 0.5-1.6 0.8-3.4 0.8-5.3 0-1.9-0.4-3.5-1.2-4.8-0.8-1.3-2.3-2-4.3-2-1.4 0-2.7 0.1-3.9 0.4l-4.6 19.1"></path>
-  </g>
-</svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <atom:link href="https://nitter.miningtcup.me/ksononair,mgmgoi4,dooby3D,yuki_sakuna,kurageuroa,95rn16,hanamiya_rica,niminightmare,samekosaba,yubarirei,amagai_ruka,shachimu,sakura__qoo/rss" rel="self" type="application/rss+xml" />
+    <title>ksononair | mgmgoi4 | dooby3D | yuki_sakuna | kurageuroa | 95rn16 | hanamiya_rica | niminightmare | samekosaba | yubarirei | amagai_ruka | shachimu | sakura__qoo</title>
+    <link>https://nitter.miningtcup.me/ksononair,mgmgoi4,dooby3D,yuki_sakuna,kurageuroa,95rn16,hanamiya_rica,niminightmare,samekosaba,yubarirei,amagai_ruka,shachimu,sakura__qoo</link>
+    <description>Twitter feed for: ksononair,mgmgoi4,dooby3D,yuki_sakuna,kurageuroa,95rn16,hanamiya_rica,niminightmare,samekosaba,yubarirei,amagai_ruka,shachimu,sakura__qoo. Generated by https://nitter.miningtcup.me
+</description>
+    <language>en-us</language>
+    <ttl>40</ttl>
+    <image>
+      <title>ksononair | mgmgoi4 | dooby3D | yuki_sakuna | kurageuroa | 95rn16 | hanamiya_rica | niminightmare | samekosaba | yubarirei | amagai_ruka | shachimu | sakura__qoo</title>
+      <link>https://nitter.miningtcup.me/ksononair,mgmgoi4,dooby3D,yuki_sakuna,kurageuroa,95rn16,hanamiya_rica,niminightmare,samekosaba,yubarirei,amagai_ruka,shachimu,sakura__qoo</link>
+      <url>https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png</url>
+      <width>128</width>
+      <height>128</height>
+    </image>
+      <item>
+        <title>《☕ コラボ告知 🪡》🗓 この後すぐ！！！ 【#Vバイトーーク】VTuberのバイト歴大公開！大失敗&amp;今に役立つ経験は！？ https://youtu.be/Sf_R4nQ-tYU 今回は、すっかり仲良くなった安心院みささん&amp;豹矢りいすさんとバイト談義です〜！お楽しみに💪📢✨️ @AnshininMisa @Hyouya_Riisu02</title>
+        <dc:creator>@yubarirei</dc:creator>
+        <description><![CDATA[<p>《☕ コラボ告知 🪡》🗓 この後すぐ！！！<br>
+【<a href="https://nitter.miningtcup.me/search?f=tweets&q=%23Vバイトーーク">#Vバイトーーク</a>】VTuberのバイト歴大公開！大失敗&amp;今に役立つ経験は！？<br>
+<a href="https://inv.miningtcup.me/Sf_R4nQ-tYU">inv.miningtcup.me/Sf_R4nQ-tYU</a><br>
+今回は、すっかり仲良くなった安心院みささん&amp;豹矢りいすさんとバイト談義です〜！お楽しみに💪📢✨️<br>
+<a href="https://nitter.miningtcup.me/AnshininMisa" title="安心院みさ">@AnshininMisa</a> <a href="https://nitter.miningtcup.me/Hyouya_Riisu02" title="豹矢りいす@個人勢VTuber">@Hyouya_Riisu02</a></p>
+<img src="https://pbs.twimg.com/media/HZOem3aaQAAzuHH.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Fri, 11 Dec 2026 02:57:03 GMT</pubDate>
+        <guid isPermaLink="false">2131221696518770905</guid>
+        <link>https://nitter.miningtcup.me/yubarirei/status/2131221696518770905#m</link>
+      </item>
+      <item>
+        <title>The Game Awards is here!! Playing bingo and watching at NST+1! https://www.youtube.com/live/szJuBOsL9IA</title>
+        <dc:creator>@niminightmare</dc:creator>
+        <description><![CDATA[<p>The Game Awards is here!! Playing bingo and watching at NST+1!<br>
+<br>
+<a href="https://inv.miningtcup.me/live/szJuBOsL9IA">inv.miningtcup.me/live/szJuBOsL9IA</a></p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/watch?v=szJuBOsL9IA">
+<img src="https://pbs.twimg.com/card_img/2131134892339867648/2O2iEHoB?format=jpg&name=800x320_1" style="max-width:250px;" />
+<br>
+<b>【THE GAME AWARDS 2026】 It&apos;s the most wonderful time of the year!</b>
 </a>
-          <div class="icon-container"><a class="icon-info" title="About" href="/about"></a></div>
-          <div class="icon-container"><a class="icon-cog" title="Preferences" href="/settings?referer=%2Fksononair%2Cmgmgoi4%2Cdooby3D%2Cyuki_sakuna%2Ckurageuroa%2C95rn16%2Chanamiya_rica%2Cniminightmare%2Csamekosaba%2Cyubarirei%2Camagai_ruka%2Cshachimu%2Csakura__qoo%2Fsearch%2Frss%3Ftoken%3Drevival9775%2540disroot.org-158c5394-6434-4941-b048-661327d6df05%26f-links%3Don%26e-quote%3Don%26e-nativeretweets%3Don%26e-replies%3Don%26f%3Dtweets"></a></div>
-        </div>
-      </div></nav>
-    <div class="container"><div class="panel-container"><div class="error-panel"><span>User "ksononair,mgmgoi4,dooby3D,yuki_sakuna,kurageuroa,95rn16,hanamiya_rica,niminightmare,samekosaba,yubarirei,amagai_ruka,shachimu,sakura__qoo" not found</span></div></div></div>
-  
-</body></html>
+<p>Gonna get a bingo this year for sureMerch: https://ohmonah.shop/c...</p>
+<small><a href="https://inv.miningtcup.me/watch?v=szJuBOsL9IA">youtube.com</a></small>]]></description>
+        <pubDate>Thu, 10 Dec 2026 21:12:52 GMT</pubDate>
+        <guid isPermaLink="false">2131135082530578721</guid>
+        <link>https://nitter.miningtcup.me/niminightmare/status/2131135082530578721#m</link>
+      </item>
+      <item>
+        <title>忘れてた…！！！ たった今縦ﾊﾞｰｼﾞｮﾝのMVのせたから見てね〜❕🤍 高評価、共有、コメントよろしくおねがいします^_ ̫_^ https://youtube.com/shorts/iG6KjiXgzZc?si=EwpE9wr9wCKY834W</title>
+        <dc:creator>@sakura__qoo</dc:creator>
+        <description><![CDATA[<p>忘れてた…！！！<br>
+たった今縦ﾊﾞｰｼﾞｮﾝのMVのせたから見てね〜❕🤍<br>
+<br>
+高評価、共有、コメントよろしくおねがいします^_  ̫_^<br>
+<br>
+<a href="https://inv.miningtcup.me/shorts/iG6KjiXgzZc?si=EwpE9wr9wCKY834W">inv.miningtcup.me/shorts/iG6KjiXgz…</a></p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/shorts/iG6KjiXgzZc?si=EwpE9wr9wCKY834W">
+<img src="https://pbs.twimg.com/card_img/2131009363456466944/-h1hjvML?format=jpg&name=600x314" style="max-width:250px;" />
+<br>
+<b>『もふらいふ』本日より各種音楽配信サービスにて配信中！いっぱい聴いてね～！</b>
+</a>
+<p>Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.</p>
+<small><a href="https://inv.miningtcup.me/shorts/iG6KjiXgzZc?si=EwpE9wr9wCKY834W">youtube.com</a></small>]]></description>
+        <pubDate>Thu, 10 Dec 2026 12:54:51 GMT</pubDate>
+        <guid isPermaLink="false">2131009749961625885</guid>
+        <link>https://nitter.miningtcup.me/sakura__qoo/status/2131009749961625885#m</link>
+      </item>
+      <item>
+        <title>今日も切り抜き動画のせてくれてました〜！！ コメントみてたらこれで笑ったww 飼いたいとも思ったよ😹 &quot;ตัวเฮีย&quot; กินได้ไหม? น้องคูสงสัย... [ VTuber ซับไทย ] https://youtu.be/BQjXZdvcXFo?si=TIvuz_Q1BTP0OGJx @YouTubeより</title>
+        <dc:creator>@sakura__qoo</dc:creator>
+        <description><![CDATA[<p>今日も切り抜き動画のせてくれてました〜！！<br>
+コメントみてたらこれで笑ったww<br>
+飼いたいとも思ったよ😹<br>
+<br>
+"ตัวเฮีย" กินได้ไหม? น้องคูสงสัย... [ VTuber ซับไทย ] <a href="https://inv.miningtcup.me/BQjXZdvcXFo?si=TIvuz_Q1BTP0OGJx">inv.miningtcup.me/BQjXZdvcXFo?si=TIvu…</a> <a href="https://nitter.miningtcup.me/YouTube" title="YouTube">@YouTube</a>より</p>
+<img src="https://pbs.twimg.com/media/HZLP5CNaYAAmNpj.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Thu, 10 Dec 2026 11:52:55 GMT</pubDate>
+        <guid isPermaLink="false">2130994163126841485</guid>
+        <link>https://nitter.miningtcup.me/sakura__qoo/status/2130994163126841485#m</link>
+      </item>
+      <item>
+        <title>/／ VTuber #悠針れい3D&amp;生誕記念グッズ☕🪡 アンブレラマーカー ご紹介‼️🎉✨ \＼ 🔻心配すんな、雨もいつか晴れっから☔ でもよ…俺のことなくすんじゃねーぞ！ https://yubarirei.booth.pm/items/9189569 【数量限定】フルセットまだあります‼️🛍️ 特典 メッセージ入りクリアカード/デジタル壁紙(2種)</title>
+        <dc:creator>@yubarirei</dc:creator>
+        <description><![CDATA[<p>/／<br>
+<br>
+VTuber <a href="https://nitter.miningtcup.me/search?f=tweets&q=%23悠針れい3D">#悠針れい3D</a>&amp;生誕記念グッズ☕🪡<br>
+アンブレラマーカー ご紹介‼️🎉✨<br>
+<br>
+\＼<br>
+<br>
+🔻心配すんな、雨もいつか晴れっから☔<br>
+でもよ…俺のことなくすんじゃねーぞ！<br>
+<a href="https://yubarirei.booth.pm/items/9189569">yubarirei.booth.pm/items/918…</a><br>
+<br>
+【数量限定】フルセットまだあります‼️🛍️<br>
+特典 メッセージ入りクリアカード/デジタル壁紙(2種)</p>
+<img src="https://pbs.twimg.com/media/HZI1vWKaEAAmkzs.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Thu, 10 Dec 2026 09:44:00 GMT</pubDate>
+        <guid isPermaLink="false">2130961720826884305</guid>
+        <link>https://nitter.miningtcup.me/yubarirei/status/2130961720826884305#m</link>
+      </item>
+      <item>
+        <title>📸カメラ 世界で２番目にかわいいVtuberの配信💓 https://www.twitch.tv/nekoko88</title>
+        <dc:creator>@95rn16</dc:creator>
+        <description><![CDATA[<p>📸カメラ 世界で２番目にかわいいVtuberの配信💓<br>
+ <a href="https://www.twitch.tv/nekoko88">twitch.tv/nekoko88</a></p>
+<hr/>
+<b>Link</b><br>
+<a href="https://www.twitch.tv/nekoko88">
+<img src="https://pbs.twimg.com/card_img/2130244781376995328/LqrM7Vj4?format=png&name=420x420_2" style="max-width:250px;" />
+<br>
+<b>みけねこねここ - Twitch</b>
+</a>
+<p>Twitter @95rn16 本物 — みけねこねここ streams live on Twitch! Check out their videos, sign up to chat, and join their community.</p>
+<small><a href="https://www.twitch.tv/nekoko88">twitch.tv</a></small>]]></description>
+        <pubDate>Thu, 10 Dec 2026 06:20:00 GMT</pubDate>
+        <guid isPermaLink="false">2130910385402511595</guid>
+        <link>https://nitter.miningtcup.me/95rn16/status/2130910385402511595#m</link>
+      </item>
+      <item>
+        <title>【SCRANDLE】 Collab with @niminightmare TODAY !! ✨ We still have to play the game of scran !! https://www.youtube.com/live/map4W3hNnAo</title>
+        <dc:creator>@shachimu</dc:creator>
+        <description><![CDATA[<p>【SCRANDLE】<br>
+<br>
+Collab with <a href="https://nitter.miningtcup.me/niminightmare" title="Nimi Nightmare 💭">@niminightmare</a> TODAY !! ✨<br>
+We still have to play the game of scran !!<br>
+<br>
+<a href="https://inv.miningtcup.me/live/map4W3hNnAo">inv.miningtcup.me/live/map4W3hNnAo</a></p>
+<img src="https://pbs.twimg.com/media/HZH_g5ja4AApWjm.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Wed, 09 Dec 2026 20:45:08 GMT</pubDate>
+        <guid isPermaLink="false">2130765715217244181</guid>
+        <link>https://nitter.miningtcup.me/shachimu/status/2130765715217244181#m</link>
+      </item>
+      <item>
+        <title>《☕ コラボ告知 🪡》🗓 12月11日㈮ 12:00 【#Vバイトーーク】VTuberのバイト歴大公開！大失敗&amp;今に役立つ経験は！？ https://youtu.be/Sf_R4nQ-tYU 今回はすっかり仲良くなった安心院みささん&amp;豹矢りいすさんとバイト談義〜！💪 🔻みなさんのバイトエピソードも募集中‼️📢✨️ https://marshmallow-qa.com/ehocxdn6zh2ooav</title>
+        <dc:creator>@yubarirei</dc:creator>
+        <description><![CDATA[<p>《☕ コラボ告知 🪡》🗓 12月11日㈮ 12:00<br>
+【<a href="https://nitter.miningtcup.me/search?f=tweets&q=%23Vバイトーーク">#Vバイトーーク</a>】VTuberのバイト歴大公開！大失敗&amp;今に役立つ経験は！？<br>
+<a href="https://inv.miningtcup.me/Sf_R4nQ-tYU">inv.miningtcup.me/Sf_R4nQ-tYU</a><br>
+今回はすっかり仲良くなった安心院みささん&amp;豹矢りいすさんとバイト談義〜！💪<br>
+🔻みなさんのバイトエピソードも募集中‼️📢✨️<br>
+<a href="https://marshmallow-qa.com/ehocxdn6zh2ooav">marshmallow-qa.com/ehocxdn6z…</a></p>
+<img src="https://pbs.twimg.com/media/HZF8VPubIAEA_2w.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Wed, 09 Dec 2026 11:36:00 GMT</pubDate>
+        <guid isPermaLink="false">2130627518713749831</guid>
+        <link>https://nitter.miningtcup.me/yubarirei/status/2130627518713749831#m</link>
+      </item>
+      <item>
+        <title>˗ˏˋ 　このあと２２時から🎀🐾　 ˎˊ˗ 『PUKEY GODDESS SHOT TRICK😈』 ￣￣￣￣￣￣￣￣￣￣￣￣￣ 今話題の最新作- ̗̀ 🎮𓈒⋆͛ ヤンデレ悪魔と飲み勝負だ🍻🔥 人生はじめての飲酒配信…⁉️ 🔗 https://www.youtube.com/live/-iPRBjCXIXI?si=cD2KdgYL0IDh62Je</title>
+        <dc:creator>@yuki_sakuna</dc:creator>
+        <description><![CDATA[<p>˗ˏˋ 　このあと２２時から🎀🐾　 ˎˊ˗<br>
+『PUKEY GODDESS SHOT TRICK😈』<br>
+￣￣￣￣￣￣￣￣￣￣￣￣￣ <br>
+今話題の最新作- ̗̀ 🎮𓈒⋆͛<br>
+ヤンデレ悪魔と飲み勝負だ🍻🔥<br>
+人生はじめての飲酒配信…⁉️<br>
+<br>
+🔗 <a href="https://inv.miningtcup.me/live/-iPRBjCXIXI?si=cD2KdgYL0IDh62Je">inv.miningtcup.me/live/-iPRBjCXIXI…</a></p>
+<img src="https://pbs.twimg.com/media/HZF7nbmaAAAm0HD.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Wed, 09 Dec 2026 11:06:12 GMT</pubDate>
+        <guid isPermaLink="false">2130620020225130704</guid>
+        <link>https://nitter.miningtcup.me/yuki_sakuna/status/2130620020225130704#m</link>
+      </item>
+      <item>
+        <title>【ゼルダの伝説 時のオカリナ】つ、ついに始める伝説の旅！！！【#花宮莉歌】 https://www.youtube.com/live/djdnQs2Hbc8?si=HJEOHWAwM0yMQjrb @YouTubeより はじめるーーー！！！！！</title>
+        <dc:creator>@hanamiya_rica</dc:creator>
+        <description><![CDATA[<p>【ゼルダの伝説 時のオカリナ】つ、ついに始める伝説の旅！！！【<a href="https://nitter.miningtcup.me/search?f=tweets&q=%23花宮莉歌">#花宮莉歌</a>】 <a href="https://inv.miningtcup.me/live/djdnQs2Hbc8?si=HJEOHWAwM0yMQjrb">inv.miningtcup.me/live/djdnQs2Hbc8…</a> <a href="https://nitter.miningtcup.me/YouTube" title="YouTube">@YouTube</a>より <br>
+<br>
+はじめるーーー！！！！！</p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/watch?v=djdnQs2Hbc8">
+<img src="https://pbs.twimg.com/card_img/2130308951547981824/Y42ii_KB?format=jpg&name=800x320_1" style="max-width:250px;" />
+<br>
+<b>【ゼルダの伝説 時のオカリナ】つ、ついに始める伝説の旅！！！【#花宮莉歌】</b>
+</a>
+<p>【お知らせ】🌸初のファンブック出版！全国書店/アニメイト/通販✨https://amzn.asia/d/cRf754Z🌸主演ビ...</p>
+<small><a href="https://inv.miningtcup.me/watch?v=djdnQs2Hbc8">youtube.com</a></small>]]></description>
+        <pubDate>Wed, 09 Dec 2026 11:03:14 GMT</pubDate>
+        <guid isPermaLink="false">2130619272884101431</guid>
+        <link>https://nitter.miningtcup.me/hanamiya_rica/status/2130619272884101431#m</link>
+      </item>
+      <item>
+        <title>🎀この後20:00〜 ---------------------------------- ついに始める！時オカリメイク⚔️ めっちゃたのしみだーー！！！ ちなみにデクの木様の所までしか知らないのでほぼ初見です！ 配信待機🤍https://www.youtube.com/live/djdnQs2Hbc8?si=XI6NDGJQhcN2d959</title>
+        <dc:creator>@hanamiya_rica</dc:creator>
+        <description><![CDATA[<p>🎀この後20:00〜<br>
+----------------------------------<br>
+ついに始める！時オカリメイク⚔️<br>
+めっちゃたのしみだーー！！！<br>
+ちなみにデクの木様の所までしか知らないのでほぼ初見です！<br>
+<br>
+配信待機🤍<a href="https://inv.miningtcup.me/live/djdnQs2Hbc8?si=XI6NDGJQhcN2d959">inv.miningtcup.me/live/djdnQs2Hbc8…</a></p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/watch?v=djdnQs2Hbc8">
+<img src="https://pbs.twimg.com/card_img/2130308951547981824/Y42ii_KB?format=jpg&name=800x320_1" style="max-width:250px;" />
+<br>
+<b>【ゼルダの伝説 時のオカリナ】つ、ついに始める伝説の旅！！！【#花宮莉歌】</b>
+</a>
+<p>【お知らせ】🌸初のファンブック出版！全国書店/アニメイト/通販✨https://amzn.asia/d/cRf754Z🌸主演ビ...</p>
+<small><a href="https://inv.miningtcup.me/watch?v=djdnQs2Hbc8">youtube.com</a></small>]]></description>
+        <pubDate>Wed, 09 Dec 2026 09:38:37 GMT</pubDate>
+        <guid isPermaLink="false">2130597980340437494</guid>
+        <link>https://nitter.miningtcup.me/hanamiya_rica/status/2130597980340437494#m</link>
+      </item>
+      <item>
+        <title>19時からオリジナル曲をﾌﾟﾚﾐｱ公開したあと、配信します…❕🤍 きてね〜〜〜❕ 【Original MV】もふらいふ / 沙倉くぅ https://youtu.be/p-tA0uKCwqw?si=FRQK96gVi0UnTe35</title>
+        <dc:creator>@sakura__qoo</dc:creator>
+        <description><![CDATA[<p>19時からオリジナル曲をﾌﾟﾚﾐｱ公開したあと、配信します…❕🤍<br>
+<br>
+きてね〜〜〜❕<br>
+<br>
+【Original MV】もふらいふ / 沙倉くぅ <a href="https://inv.miningtcup.me/p-tA0uKCwqw?si=FRQK96gVi0UnTe35">inv.miningtcup.me/p-tA0uKCwqw?si=FRQK…</a></p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/watch?v=p-tA0uKCwqw">
+<img src="https://pbs.twimg.com/card_img/2130437645008576512/eVvNLeCR?format=jpg&name=800x320_1" style="max-width:250px;" />
+<br>
+<b>【Original MV】もふらいふ / 沙倉くぅ</b>
+</a>
+<p>＼12月10日0時よりSpotifyなど各種音楽サービスとカラオケJOYSOUNDでもふらいふ配信スタート！／マイペースでいきたい...</p>
+<small><a href="https://inv.miningtcup.me/watch?v=p-tA0uKCwqw">youtube.com</a></small>]]></description>
+        <pubDate>Wed, 09 Dec 2026 08:28:01 GMT</pubDate>
+        <guid isPermaLink="false">2130580212735942973</guid>
+        <link>https://nitter.miningtcup.me/sakura__qoo/status/2130580212735942973#m</link>
+      </item>
+      <item>
+        <title>/／ VTuber #悠針れい3D&amp;生誕記念グッズ☕🪡 二層アクリルフォトパネル ご紹介‼️🎉✨ \＼ 🔻オリジナル曲をイメージした爽やかなイラスト 初の豪華2層フォトパネルが発売✨️ https://yubarirei.booth.pm/items/9189569 【数量限定】フルセットまだあります‼️🛍️ 特典 メッセージ入りクリアカード/デジタル壁紙(2種)</title>
+        <dc:creator>@yubarirei</dc:creator>
+        <description><![CDATA[<p>/／<br>
+<br>
+VTuber <a href="https://nitter.miningtcup.me/search?f=tweets&q=%23悠針れい3D">#悠針れい3D</a>&amp;生誕記念グッズ☕🪡<br>
+二層アクリルフォトパネル ご紹介‼️🎉✨<br>
+<br>
+\＼<br>
+<br>
+🔻オリジナル曲をイメージした爽やかなイラスト<br>
+初の豪華2層フォトパネルが発売✨️<br>
+<a href="https://yubarirei.booth.pm/items/9189569">yubarirei.booth.pm/items/918…</a><br>
+<br>
+【数量限定】フルセットまだあります‼️🛍️<br>
+特典 メッセージ入りクリアカード/デジタル壁紙(2種)</p>
+<img src="https://pbs.twimg.com/media/HY9sT7LbEAAht3O.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Wed, 09 Dec 2026 04:16:00 GMT</pubDate>
+        <guid isPermaLink="false">2130516788806861151</guid>
+        <link>https://nitter.miningtcup.me/yubarirei/status/2130516788806861151#m</link>
+      </item>
+      <item>
+        <title>Karaoke !! It&apos;s December !! I changed some settings again so let&apos;s see what happens... 🐋✨ https://www.youtube.com/live/dOFnE8ovLDQ</title>
+        <dc:creator>@shachimu</dc:creator>
+        <description><![CDATA[<p>Karaoke !! It's December !!<br>
+<br>
+I changed some settings again so let's see what happens... 🐋✨<br>
+<br>
+<a href="https://inv.miningtcup.me/live/dOFnE8ovLDQ">inv.miningtcup.me/live/dOFnE8ovLDQ</a></p>
+<img src="https://pbs.twimg.com/media/HZEE9kJbIAAgiWX.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Wed, 09 Dec 2026 02:27:53 GMT</pubDate>
+        <guid isPermaLink="false">2130489582928175425</guid>
+        <link>https://nitter.miningtcup.me/shachimu/status/2130489582928175425#m</link>
+      </item>
+      <item>
+        <title>《☕ 配信告知 🪡》🗓 この後 12月9日㈬ 朝9:00から 【体験レポ】純度100%の暗闇で珈琲を飲めば、味の違いがわかるのか！？【#ダイアログインザダーク】 https://youtu.be/xKEI8WuwyJI このあとは朝活！☀️ちょっと良い時間にぴったりな、人生初の暗闇体験しました…スゴい！🌃☕ 【タグ #ゆうばりタイム】</title>
+        <dc:creator>@yubarirei</dc:creator>
+        <description><![CDATA[<p>《☕ 配信告知 🪡》🗓 この後 12月9日㈬ 朝9:00から<br>
+【体験レポ】純度100%の暗闇で珈琲を飲めば、味の違いがわかるのか！？【<a href="https://nitter.miningtcup.me/search?f=tweets&q=%23ダイアログインザダーク">#ダイアログインザダーク</a>】<br>
+<a href="https://inv.miningtcup.me/xKEI8WuwyJI">inv.miningtcup.me/xKEI8WuwyJI</a><br>
+このあとは朝活！☀️ちょっと良い時間にぴったりな、人生初の暗闇体験しました…スゴい！🌃☕<br>
+【タグ <a href="https://nitter.miningtcup.me/search?f=tweets&q=%23ゆうばりタイム">#ゆうばりタイム</a>】</p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/watch?v=xKEI8WuwyJI">
+<img src="https://pbs.twimg.com/card_img/2130248877873954816/XNugAz-4?format=jpg&name=800x320_1" style="max-width:250px;" />
+<br>
+<b>【体験レポ】純度100%の暗闇で珈琲を飲んだら味の違いがわかるのか！？新人VTuber悠針れい #ゆうばりタイム</b>
+</a>
+<p>『ダイアログ・イン・ザ・ダーク』はこちら！！https://5-1lab.dialogue.or.jp/mimure/🔻悠針れい...</p>
+<small><a href="https://inv.miningtcup.me/watch?v=xKEI8WuwyJI">youtube.com</a></small>]]></description>
+        <pubDate>Tue, 08 Dec 2026 23:32:19 GMT</pubDate>
+        <guid isPermaLink="false">2130445399160946705</guid>
+        <link>https://nitter.miningtcup.me/yubarirei/status/2130445399160946705#m</link>
+      </item>
+      <item>
+        <title>雑談 on Twitch! https://x.com/i/broadcasts/2JQaOeELRWqbEY</title>
+        <dc:creator>@ksononair</dc:creator>
+        <description><![CDATA[<p>雑談 on Twitch! <a href="https://nitter.miningtcup.me/i/broadcasts/2JQaOeELRWqbEY">nitter.miningtcup.me/i/broadcasts/2JQaOeELR…</a></p>
+<hr/>
+<b>Link</b><br>
+<a href="https://nitter.miningtcup.me/i/broadcasts/2JQaOeELRWqbEY">
+<img src="https://pbs.twimg.com/card_img/2131234756931244032/sMeiy0_o?format=jpg&name=800x419" style="max-width:250px;" />
+<br>
+<b>ksonSOUCHOU🍕</b>
+</a>
+<p>雑談 on Twitch!</p>
+<small><a href="https://nitter.miningtcup.me/i/broadcasts/2JQaOeELRWqbEY">https://nitter.miningtcup.me/i/broadcasts/2JQaOeELRWqbEY</a></small>]]></description>
+        <pubDate>Tue, 08 Dec 2026 12:00:58 GMT</pubDate>
+        <guid isPermaLink="false">2130271416842887564</guid>
+        <link>https://nitter.miningtcup.me/ksononair/status/2130271416842887564#m</link>
+      </item>
+      <item>
+        <title>揚げ豚！！！揚げ豚の切り抜きつくってくれました😭💞💞💞 ちょっと声枯れてるかもだけどご視聴高評価おねがいします🤍 今明日の準備してるけど間に合わないかもでめっちゃあせってます…❕0時に待機所で会おう〜〜ㅠ ̫ㅠ！ https://youtu.be/avEW9vAp9CM?si=ThWHAyHwHlOuDe1x</title>
+        <dc:creator>@sakura__qoo</dc:creator>
+        <description><![CDATA[<p>揚げ豚！！！揚げ豚の切り抜きつくってくれました😭💞💞💞<br>
+<br>
+ちょっと声枯れてるかもだけどご視聴高評価おねがいします🤍<br>
+<br>
+今明日の準備してるけど間に合わないかもでめっちゃあせってます…❕0時に待機所で会おう〜〜ㅠ  ̫ㅠ！<br>
+<br>
+<a href="https://inv.miningtcup.me/avEW9vAp9CM?si=ThWHAyHwHlOuDe1x">inv.miningtcup.me/avEW9vAp9CM?si=ThWH…</a></p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/avEW9vAp9CM?si=ThWHAyHwHlOuDe1x">
+<img src="https://pbs.twimg.com/card_img/2130235309342543873/EWHcsxU5?format=jpg&name=800x419" style="max-width:250px;" />
+<br>
+<b>น้องคูหลงรัก &quot;หมูกรอบ&quot; ของไทย!? [ VTuber ซับไทย ]</b>
+</a>
+<p>💡 อยากให้ตื่นมาแปลทำคลิปอะไรต่อ?เสนอคลิปหรือโมเมนต์ที่อยากดูได้ที่...</p>
+<small><a href="https://inv.miningtcup.me/avEW9vAp9CM?si=ThWHAyHwHlOuDe1x">youtube.com</a></small>]]></description>
+        <pubDate>Tue, 08 Dec 2026 10:49:07 GMT</pubDate>
+        <guid isPermaLink="false">2130253334850556353</guid>
+        <link>https://nitter.miningtcup.me/sakura__qoo/status/2130253334850556353#m</link>
+      </item>
+      <item>
+        <title>《☕ プレミア公開 🪡》🗓️明日 12月9日㈬ 17:00から 【閉店後トーク】民俗学を愛す&amp;教授は学会凸でアポ取り!? 謎多き書店員Vに迫る! https://youtu.be/8ZPrNFX_gs0 【ゲスト】諸星めぐる さん @boshi_megu お楽しみに‼️✨【感想 #ゆうばりビデオ】</title>
+        <dc:creator>@yubarirei</dc:creator>
+        <description><![CDATA[<p>《☕ プレミア公開 🪡》🗓️明日 12月9日㈬ 17:00から<br>
+【閉店後トーク】民俗学を愛す&amp;教授は学会凸でアポ取り!? 謎多き書店員Vに迫る!<br>
+<a href="https://inv.miningtcup.me/8ZPrNFX_gs0">inv.miningtcup.me/8ZPrNFX_gs0</a><br>
+【ゲスト】諸星めぐる さん<br>
+<a href="https://nitter.miningtcup.me/boshi_megu" title="書店員Vtuber諸星めぐる📗💫民俗学・考現学好き">@boshi_megu</a>  <br>
+お楽しみに‼️✨【感想 <a href="https://nitter.miningtcup.me/search?f=tweets&q=%23ゆうばりビデオ">#ゆうばりビデオ</a>】</p>
+<hr/>
+<b>Link</b><br>
+<a href="https://inv.miningtcup.me/8ZPrNFX_gs0">
+<img src="https://pbs.twimg.com/card_img/2129821657275736064/SU3XM3H7?format=jpg&name=800x419" style="max-width:250px;" />
+<br>
+<b>【諸星めぐる】民俗学を愛す&amp;教授は学会凸でアポ取り!? 謎多き書店員Vに迫る! #ゆうばりビデオ</b>
+</a>
+<p>この番組は閉店後の喫茶Laid-Backに気になるゲストをお呼びして、本音を聞いちゃう対談トーク番組です。感想はYouTubeならコ...</p>
+<small><a href="https://inv.miningtcup.me/8ZPrNFX_gs0">youtube.com</a></small>]]></description>
+        <pubDate>Tue, 08 Dec 2026 10:35:00 GMT</pubDate>
+        <guid isPermaLink="false">2130249780022403565</guid>
+        <link>https://nitter.miningtcup.me/yubarirei/status/2130249780022403565#m</link>
+      </item>
+      <item>
+        <title>《☕ 配信告知 🪡》🗓 明日 12月9日㈬ 朝9:00から 【体験レポ】純度100%の暗闇で珈琲を飲めば、味の違いがわかるのか！？【ダイアログ・イン・ザ・ダーク】 https://youtu.be/xKEI8WuwyJI 朝活です☀️大人のちょっと良い時間にぴったりな、人生初の暗闇体験に行ってきました！🌃☕ 【タグ #ゆうばりタイム】</title>
+        <dc:creator>@yubarirei</dc:creator>
+        <description><![CDATA[<p>《☕ 配信告知 🪡》🗓 明日 12月9日㈬ 朝9:00から<br>
+【体験レポ】純度100%の暗闇で珈琲を飲めば、味の違いがわかるのか！？【ダイアログ・イン・ザ・ダーク】<br>
+<a href="https://inv.miningtcup.me/xKEI8WuwyJI">inv.miningtcup.me/xKEI8WuwyJI</a><br>
+朝活です☀️大人のちょっと良い時間にぴったりな、人生初の暗闇体験に行ってきました！🌃☕<br>
+【タグ <a href="https://nitter.miningtcup.me/search?f=tweets&q=%23ゆうばりタイム">#ゆうばりタイム</a>】</p>
+<img src="https://pbs.twimg.com/media/HZAqBaUboAAHGTU.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Tue, 08 Dec 2026 10:31:14 GMT</pubDate>
+        <guid isPermaLink="false">2130248832302932207</guid>
+        <link>https://nitter.miningtcup.me/yubarirei/status/2130248832302932207#m</link>
+      </item>
+      <item>
+        <title>12月FANBOX限定壁紙🌌🎄✨️ みて！一緒にいこ～っ https://kurageuroa.fanbox.cc/posts/13042154</title>
+        <dc:creator>@kurageuroa</dc:creator>
+        <description><![CDATA[<p>12月FANBOX限定壁紙🌌🎄✨️<br>
+みて！一緒にいこ～っ<br>
+<br>
+<a href="https://kurageuroa.fanbox.cc/posts/13042154">kurageuroa.fanbox.cc/posts/1…</a></p>
+<img src="https://pbs.twimg.com/media/HYkamJYbsAEx3jg.jpg" style="max-width:250px;" />]]></description>
+        <pubDate>Tue, 08 Dec 2026 10:00:05 GMT</pubDate>
+        <guid isPermaLink="false">2130240991839842462</guid>
+        <link>https://nitter.miningtcup.me/kurageuroa/status/2130240991839842462#m</link>
+      </item>
+
+  </channel>
+</rss>

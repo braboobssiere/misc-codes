@@ -184,30 +184,17 @@ jobs:
         if: ${{ always() }}
         run: sudo wg-quick down wg0 || true
 
+      - name: Upload to drime
+        continue-on-error: true
+        uses: braboobssiere/misc-codes/.github/actions/upload-drime@main
+        with:
+          path: output
+          remote: drime_remote:unarchived
+          rclone-conf: ${{ secrets.RCLONE_DRIME }}
+      
       - name: Upload Files to Cloud Storage
         continue-on-error: true
         uses: braboobssiere/misc-codes/.github/actions/upload-cloud@main
         with:
           source_dir: "output"
           discord_webhook: ${{ secrets.DISCORD_WEBHOOK }}
-          
-      - name: Prepare files for FTP upload
-        run: |
-          mkdir -p ftp_upload
-          find output -type f \( -name "*.mp4" -o -name "*.mkv" -o -name "*.ts" -o -name "*.webm" \) \
-            -exec mv -- {} ftp_upload/ \;
-            
-          echo "has_file=false" >> $GITHUB_ENV
-          if [ "$(ls -A ftp_upload)" ]; then
-            echo "has_file=true" >> $GITHUB_ENV
-            echo "Files found in ftp_upload directory"
-          fi
-
-      - name: Upload to drime
-        if: env.has_files == 'true'
-        continue-on-error: true
-        uses: braboobssiere/misc-codes/.github/actions/upload-drime@main
-        with:
-          path: ftp_upload
-          remote: drime_remote:unarchived
-          rclone-conf: ${{ secrets.RCLONE_DRIME }}

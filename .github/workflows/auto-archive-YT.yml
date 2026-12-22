@@ -158,7 +158,16 @@ jobs:
       - name: VPN Cleanup
         if: ${{ always() }}
         run: sudo wg-quick down wg0 || true     
-        
+
+      - name: Upload to drime
+        if: env.skip_uploads == 'false'
+        continue-on-error: true
+        uses: braboobssiere/misc-codes/.github/actions/upload-drime@main
+        with:
+          path: output
+          remote: drime_remote:9arm
+          rclone-conf: ${{ secrets.RCLONE_DRIME }}
+      
       - name: Upload files
         if: env.skip_uploads == 'false'
         continue-on-error: true
@@ -166,20 +175,3 @@ jobs:
         with:
           source_dir: "output"
           discord_webhook: ${{ secrets.DISCORD_WEBHOOK }}
-
-      - name: prepare FTP 
-        if: env.skip_uploads == 'false'
-        continue-on-error: true
-        run: |
-          mkdir -p ftp_upload
-          find output -type f \( -name "*.mp4" -o -name "*.mkv" -o -name "*.ts" -o -name "*.webm" \) \
-            -exec mv -- {} ftp_upload/ \;
-
-      - name: Upload to drime
-        if: env.skip_uploads == 'false'
-        continue-on-error: true
-        uses: braboobssiere/misc-codes/.github/actions/upload-drime@main
-        with:
-          path: ftp_upload
-          remote: drime_remote:9arm
-          rclone-conf: ${{ secrets.RCLONE_DRIME }}

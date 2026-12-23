@@ -191,6 +191,7 @@ jobs:
           path: output
           remote: drime_remote:unarchived
           rclone-conf: ${{ secrets.RCLONE_DRIME }}
+          extra: --include "*.{mp4,mkv,webm,ts}" --ignore-case
       
       - name: Upload Files to Cloud Storage
         continue-on-error: true

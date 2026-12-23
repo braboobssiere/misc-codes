@@ -9,6 +9,7 @@ description: 'upload to Drime with rclone'
 #       path: ./input                          
 #       remote: drime_remote:rclone            
 #       rclone-conf: ${{ secrets.RCLONE_DRIME }}
+#       extra: --transfers 4 --checkers "8"
 # ─────────────────────────────────────────────────────────────────────────────
 
 inputs:
@@ -23,6 +24,10 @@ inputs:
   rclone-conf:
     description: 'rclone.conf - pass secrets.RCLONE_DRIME'
     required: true
+  extra:
+    description: 'Additional rclone flags, e.g. --transfers 4 --checkers 8'
+    required: false
+    default: ''
 
 runs:
   using: 'composite'
@@ -37,6 +42,7 @@ runs:
         RCLONE_CONF: ${{ inputs.rclone-conf }}
         UPLOAD_PATH: ${{ inputs.path }}
         REMOTE: ${{ inputs.remote }}
+        EXTRA_ARGS: ${{ inputs.extra }}
       run: |
         mkdir -p "$HOME/.config/rclone"
         printf '%s' "$RCLONE_CONF" > "$HOME/.config/rclone/rclone.conf"
@@ -47,5 +53,14 @@ runs:
           exit 1
         fi
 
-        rclone copy "$UPLOAD_PATH" "$REMOTE" -P
+        # Build an array from the extra string.
+        # eval preserves quoted substrings, e.g. --exclude "*.tmp"
+        if [ -n "$EXTRA_ARGS" ]; then
+          eval "EXTRA_ARGS_ARR=($EXTRA_ARGS)"
+        else
+          EXTRA_ARGS_ARR=()
+        fi
+
+        rclone copy "$UPLOAD_PATH" "$REMOTE" "${EXTRA_ARGS_ARR[@]}" -P
         echo "drime upload done"
+        

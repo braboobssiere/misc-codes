@@ -53,8 +53,6 @@ runs:
           exit 1
         fi
 
-        # Build an array from the extra string.
-        # eval preserves quoted substrings, e.g. --exclude "*.tmp"
         if [ -n "$EXTRA_ARGS" ]; then
           eval "EXTRA_ARGS_ARR=($EXTRA_ARGS)"
         else

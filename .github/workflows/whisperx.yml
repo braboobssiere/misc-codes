@@ -138,8 +138,9 @@ jobs:
       env:
         MEDIA_URL: ${{ inputs.media_url }}
       run: |
+        echo "${{ secrets.YT_COOKIES }}" >> yt_cookies.txt
         yt-dlp \
-          -f "bestaudio/best" --live-from-start --js-runtimes node --no-progress --retry-sleep 3 \
+          -f "bestaudio/best" --live-from-start --cookies yt_cookies.txt --js-runtimes node --no-progress --retry-sleep 3 \
           --windows-filenames -o "downloaded_input/%(title).170B [%(id)s].%(ext)s" \
           "$MEDIA_URL"
         echo "Downloaded input file: $(ls downloaded_input/)"

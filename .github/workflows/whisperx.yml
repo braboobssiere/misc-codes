@@ -89,8 +89,8 @@ jobs:
     - name: VPN Setup
       if: steps.input_type.outputs.type == 'youtube'
       env:
-        PRIMARY_CONFIG:   ${{ secrets.WIREGUARD_GRANDCENTRAL }}
-        SECONDARY_CONFIG: ${{ secrets.WIREGUARD_TRADEWAR }}
+        PRIMARY_CONFIG:   ${{ secrets.WIREGUARD_TRADEWAR }}
+        SECONDARY_CONFIG: ${{ secrets.WIREGUARD_GRANDCENTRAL }}
       run: |
         sudo mkdir -p /etc/wireguard/
         WG_CONF="/etc/wireguard/wg0.conf"

@@ -44,10 +44,6 @@ jobs:
     - name: Build requirements file
       run: |
         echo "whisperx" >> requirements.txt
-        if [ "${{ steps.input_type.outputs.type }}" = "youtube" ]; then
-          echo "yt-dlp[default,curl-cffi]"      >> requirements.txt
-          echo "bgutil-ytdlp-pot-provider"      >> requirements.txt
-        fi
 
     - name: Cache APT packages
       uses: awalsh128/cache-apt-pkgs-action@latest

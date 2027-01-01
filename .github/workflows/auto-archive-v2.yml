@@ -281,7 +281,7 @@ jobs:
           ' bash {} +
 
       - name: Create draft release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ steps.prep.outputs.TAG }}
           name: "Release ${{ steps.prep.outputs.TAG }} ${{ steps.prep.outputs.FILE_BASE }}"

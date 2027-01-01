@@ -42,7 +42,7 @@ jobs:
 
       - name: Maximize runner disk
         if: 1 == 0
-        uses: justinthelaw/maximize-github-runner-space@v0.12.4
+        uses: justinthelaw/maximize-github-runner-space@v0.12.5
         with:
            cleanup-profile: max
            skip-components: cached-tools
